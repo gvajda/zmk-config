@@ -33,7 +33,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p docs/img
-          keymap -c keymap_drawer.config.yaml parse -z config/piantor_pro_bt.keymap > /tmp/parsed.yaml
+          # keymap-drawer only knows &kp; the custom key behaviors draw the same
+          sed -E 's/&(tkp|okp)/\&kp/g' config/piantor_pro_bt.keymap > /tmp/piantor_pro_bt.keymap
+          keymap -c keymap_drawer.config.yaml parse -z /tmp/piantor_pro_bt.keymap > /tmp/parsed.yaml
           keymap -c keymap_drawer.config.yaml draw /tmp/parsed.yaml \
             -d boards/arm/piantor_pro_bt/piantor_pro_bt-layouts.dtsi -l five_col_layout \
             > docs/img/piantor_pro_bt.svg

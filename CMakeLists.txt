@@ -1,1 +1,2 @@
 target_sources_ifdef(CONFIG_LAYER_STATUS_GATT app PRIVATE src/layer_status_gatt.c)
+target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_TAP_REPEAT app PRIVATE src/behavior_tap_repeat.c)
