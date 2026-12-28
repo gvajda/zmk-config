@@ -94,7 +94,7 @@
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
-        // Layer thumbs (all six): hold = layer, tap = key. Replaces stock &lt,
+        // Layer thumbs (esc, tab, both spaces): hold = layer, tap = key. Replaces stock &lt,
         // which is tap-preferred: the layer only activated after 200 ms, so a
         // quick SPACE+; for an apostrophe typed " ;". Balanced like the
         // home-row mods: the layer also wins when another key is pressed AND
@@ -106,6 +106,15 @@
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <200>;
+            bindings = <&mo>, <&kp>;
+        };
+        // lth for bspc/del: tap, then press again within quick-tap-ms and hold = key repeat.
+        ltr: layer_thumb_repeat {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <250>;
             bindings = <&mo>, <&kp>;
         };
         // Desktop switch on top row: tap = letter, hold = Ctrl+number.
@@ -152,7 +161,7 @@
                 &hd LC(N1) Q  &hd LC(N2) W  &hd LC(N3) E  &hd LC(N4) R  &hd LC(N5) T      &kp Y      &kp U         &kp I         &kp O        &kp P
                 &hml LCTRL A  &hml LALT S   &hml LGUI D   &hsl LSHFT F  &kp G             &kp H      &hsr RSHFT J  &hmr RGUI K   &hmr RALT L  &hmr RCTRL SEMI
                 &kp Z         &kp X         &kp C         &kp V         &kp B             &kp N      &kp M         &kp COMMA     &kp DOT      &kp FSLH
-                                            &lth 3 ESC     &lth 2 SPACE   &lth 1 TAB         &lth 1 BSPC &lth 2 SPACE   &lth 3 DEL
+                                            &lth 3 ESC     &lth 2 SPACE   &lth 1 TAB         &ltr 1 BSPC &lth 2 SPACE   &ltr 3 DEL
             >;
         };
 
@@ -169,9 +178,10 @@
         brc_layer {
             display-name = "BRC";
             // Outer thumbs both send enter, so enter is reachable from either hand.
+            // Arrows are plain keys (no home-row mods) so they repeat when held.
             bindings = <
                 &none               &kp LA(LEFT)   &kp UP          &kp LA(RIGHT)     &none          &none   &kp LBKT         &kp RBKT        &kp BSPC       &kp ESC
-                &hml LCTRL LG(LEFT) &hml LALT LEFT  &hml LGUI DOWN  &hsl LSHFT RIGHT  &kp LG(RIGHT)  &none   &hsr RSHFT LPAR  &hmr RGUI RPAR  &hmr RALT DQT  &hmr RCTRL SQT
+                &hml LCTRL LG(LEFT) &kp LEFT        &kp DOWN        &kp RIGHT         &kp LG(RIGHT)  &none   &hsr RSHFT LPAR  &hmr RGUI RPAR  &hmr RALT DQT  &hmr RCTRL SQT
                 &kp GRAVE           &kp TILDE      &kp BSLH        &kp PIPE          &kp LC(B)      &none   &kp LBRC         &kp RBRC        &kp MINUS      &kp UNDER
                                                    &kp RET         &trans            &trans         &trans  &trans           &kp RET
             >;

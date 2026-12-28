@@ -66,7 +66,9 @@ Layer order matters: a higher index shadows lower ones, so GNUM sits above GAME 
 - `hsl` / `hsr` — shift-only variants: `tapping-term-ms` 175, no `require-prior-idle-ms`, no `retro-tap` (it withholds Shift from mouse use in ZMK v0.3); values come from a logged typing session (comment in the keymap explains each)
 - Order on both hands (pinky→index): Ctrl, Alt, Cmd (LGUI), Shift — i.e. CACS/SCAC
 
-Layer thumbs use `lth` (balanced hold-tap of `&mo`/`&kp`, 200 ms), not stock `&lt` (tap-preferred: layer only after the full 200 ms, so quick SPACE+; gave " ;").
+Layer thumbs (esc, tab, both spaces) use `lth` (balanced hold-tap of `&mo`/`&kp`, 200 ms), not stock `&lt` (tap-preferred: layer only after the full 200 ms, so quick SPACE+; gave " ;"). The bspc and del thumbs use `ltr`, the same plus `quick-tap-ms` 250 so tap-then-hold repeats the key; do not add it to the space thumbs, it would break a quick space followed by a BRC symbol.
+
+BRC arrows S/D/F are plain `&kp` so they repeat when held; shift+arrow uses the right-hand mods.
 
 Top-row keys use `hd` (hold_desktop): tap = letter, hold = Ctrl+N for macOS desktop switching.
 

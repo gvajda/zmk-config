@@ -29,6 +29,9 @@ SYM puts numbers on the home row (with the same mods) and their shifted symbols 
 
 - **BRC enter:** hold a space thumb, then tap either outer thumb → enter (base gives the
   outer thumbs to esc/del; BRC remaps both to enter so it is reachable from either hand).
+- **Key repeat:** arrows (BRC) repeat when held; for shift+arrow hold J, not F. The bspc and
+  del thumbs repeat with tap, then press again within 250 ms and hold (a plain hold is the
+  layer). BRC + O is a plain bspc that repeats on a normal hold.
 - **Clipboard (FN):** ⌘A/Z/X/C/V and ^⇧Z (clipboard manager) sit on the left hand — hold
   **del** (right thumb) for two-handed use, or **esc** (left thumb) for one-handed.
 - **GAME (AoE2):** left hand on plain letters (no home-row mods or desktop holds), right
