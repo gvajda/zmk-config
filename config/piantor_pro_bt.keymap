@@ -22,6 +22,13 @@
 #define KEYS_R 5 6 7 8 9 15 16 17 18 19 25 26 27 28 29
 #define THUMBS 30 31 32 33 34 35
 
+// Tap a hold-tap key, press it again within this time and hold: the key repeats.
+#define REPEAT_MS 250
+
+&mt {
+    quick-tap-ms = <REPEAT_MS>; // esc/cmd thumb on GAME
+};
+
 / {
     chosen {
         zmk,physical-layout = &five_col_layout;
@@ -36,7 +43,7 @@
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <200>;
-            quick-tap-ms = <175>;
+            quick-tap-ms = <REPEAT_MS>;
             require-prior-idle-ms = <150>;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <KEYS_R THUMBS>;
@@ -48,7 +55,7 @@
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <200>;
-            quick-tap-ms = <175>;
+            quick-tap-ms = <REPEAT_MS>;
             require-prior-idle-ms = <150>;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <KEYS_L THUMBS>;
@@ -79,7 +86,7 @@
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <175>;
-            quick-tap-ms = <175>;
+            quick-tap-ms = <REPEAT_MS>;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <KEYS_R THUMBS>;
             hold-trigger-on-release;
@@ -89,12 +96,12 @@
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <175>;
-            quick-tap-ms = <175>;
+            quick-tap-ms = <REPEAT_MS>;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
-        // Layer thumbs (esc, tab, both spaces): hold = layer, tap = key. Replaces stock &lt,
+        // Layer thumbs (all six): hold = layer, tap = key. Replaces stock &lt,
         // which is tap-preferred: the layer only activated after 200 ms, so a
         // quick SPACE+; for an apostrophe typed " ;". Balanced like the
         // home-row mods: the layer also wins when another key is pressed AND
@@ -106,15 +113,7 @@
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <200>;
-            bindings = <&mo>, <&kp>;
-        };
-        // lth for bspc/del: tap, then press again within quick-tap-ms and hold = key repeat.
-        ltr: layer_thumb_repeat {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <200>;
-            quick-tap-ms = <250>;
+            quick-tap-ms = <REPEAT_MS>;
             bindings = <&mo>, <&kp>;
         };
         // Desktop switch on top row: tap = letter, hold = Ctrl+number.
@@ -134,6 +133,7 @@
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <280>;
+            quick-tap-ms = <REPEAT_MS>;
             require-prior-idle-ms = <250>;
             bindings = <&kp>, <&kp>;
         };
@@ -161,7 +161,7 @@
                 &hd LC(N1) Q  &hd LC(N2) W  &hd LC(N3) E  &hd LC(N4) R  &hd LC(N5) T      &kp Y      &kp U         &kp I         &kp O        &kp P
                 &hml LCTRL A  &hml LALT S   &hml LGUI D   &hsl LSHFT F  &kp G             &kp H      &hsr RSHFT J  &hmr RGUI K   &hmr RALT L  &hmr RCTRL SEMI
                 &kp Z         &kp X         &kp C         &kp V         &kp B             &kp N      &kp M         &kp COMMA     &kp DOT      &kp FSLH
-                                            &lth 3 ESC     &lth 2 SPACE   &lth 1 TAB         &ltr 1 BSPC &lth 2 SPACE   &ltr 3 DEL
+                                            &lth 3 ESC     &lth 2 SPACE   &lth 1 TAB         &lth 1 BSPC &lth 2 SPACE   &lth 3 DEL
             >;
         };
 
