@@ -25,6 +25,7 @@ To force a build without a code change: use the **workflow_dispatch** trigger in
 | `config/piantor_pro_bt.keymap` | All layers, behaviors, combos — the main edit target |
 | `config/piantor_pro_bt.conf` | Kconfig overrides: keyboard name, sleep timeout, RGB defaults, per-half battery |
 | `src/layer_status_gatt.c` | Layer status GATT service (central only), read by ZMK Battery Bar's layer indicator; wired via `zephyr/module.yml` + root `CMakeLists.txt`/`Kconfig` |
+| `src/behavior_tap_repeat.c` | Custom key behavior behind `&tkp`/`&okp` (central only); binding in `dts/bindings/behaviors/` |
 | `config/piantor_pro_bt_left.overlay` | **Trial (2026-11-19):** left-half `debounce-release-ms` 13 (default 5) to offset split BLE latency (see its comment). Suspect it first for odd left-hand release timing or J-shift capitals failing |
 | `config/west.yml` | ZMK module manifest; pins ZMK to `v0.3` |
 | `build.yaml` | CI matrix (left/right halves, settings_reset, left USB-logging debug image) |
@@ -67,6 +68,14 @@ Layer order matters: a higher index shadows lower ones, so GNUM sits above GAME 
 - Order on both hands (pinky→index): Ctrl, Alt, Cmd (LGUI), Shift — i.e. CACS/SCAC
 
 Layer thumbs use `lth` (balanced hold-tap of `&mo`/`&kp`, 200 ms), not stock `&lt` (tap-preferred: layer only after the full 200 ms, so quick SPACE+; gave " ;").
+
+**Key repeat:** outside FN and KBD a key repeats only when tapped, pressed again within `REPEAT_MS` (250, press to press) and held. Stock `&kp` cannot do that, so the keymap uses a custom behavior from `src/behavior_tap_repeat.c`:
+- `&tkp` — types at once; a first press is released after 150 ms (`release-after-ms`), before the host starts repeating. It must stay below the host's initial repeat delay (225 ms on the Mac in use).
+- `&okp` — the same but never repeats; for space and enter.
+- Hold-taps use `&tkp` as the tap and set `quick-tap-ms` to `REPEAT_MS`. The space thumbs use `lts` (`lth` without `quick-tap-ms`), so a quick space followed by a BRC symbol works on one thumb.
+- Keep `&kp` for modifiers, hold functions and the FN layer. The draw workflow rewrites `&tkp`/`&okp` to `&kp` for keymap-drawer.
+
+BRC arrows have no home-row mods; shift+arrow uses the right-hand mods.
 
 Top-row keys use `hd` (hold_desktop): tap = letter, hold = Ctrl+N for macOS desktop switching.
 

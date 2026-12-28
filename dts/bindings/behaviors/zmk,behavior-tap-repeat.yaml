@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+
+description: Key press that repeats only when tapped, then pressed again and held
+
+compatible: "zmk,behavior-tap-repeat"
+
+include: one_param.yaml
+
+properties:
+  repeat-ms:
+    type: int
+    required: true
+    description: Longest time between the two presses for the second to repeat; 0 never repeats
+  release-after-ms:
+    type: int
+    default: 150
+    description: A press that must not repeat is released after this; keep it below the host's repeat delay

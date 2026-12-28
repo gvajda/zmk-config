@@ -6,3 +6,8 @@ config LAYER_STATUS_GATT
       Adds a GATT service the host can subscribe to for the set of active
       layers (and read the layer names), e.g. for a menu bar layer indicator
       in ZMK Battery Bar. Central half only: layer state lives there.
+
+config ZMK_BEHAVIOR_TAP_REPEAT
+    bool
+    depends on DT_HAS_ZMK_BEHAVIOR_TAP_REPEAT_ENABLED && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)
+    default y
